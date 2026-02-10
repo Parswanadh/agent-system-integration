@@ -1,0 +1,92 @@
+{
+  "name": "@anthropic-ai/agent-system-integration",
+  "version": "1.0.0",
+  "description": "Integration layer for multi-agent system components - Memory MCP, Meta-Reasoning Selector, SLM Router, Coordination MCP, Verification Framework, and Argumentation Framework",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "test": "vitest",
+    "test:ui": "vitest --ui",
+    "test:coverage": "vitest --coverage",
+    "lint": "eslint src --ext .ts",
+    "format": "prettier --write \"src/**/*.ts\"",
+    "example:integrated": "tsx examples/integrated-agent.ts",
+    "example:orchestrator": "tsx examples/orchestrator.ts"
+  },
+  "keywords": [
+    "agent",
+    "multi-agent",
+    "mcp",
+    "memory",
+    "coordination",
+    "verification",
+    "argumentation",
+    "slm-router",
+    "meta-reasoning"
+  ],
+  "author": "Anthropic",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.12.7",
+    "@vitest/coverage-v8": "^2.1.8",
+    "@vitest/ui": "^2.1.8",
+    "eslint": "^9.18.0",
+    "prettier": "^3.4.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vitest": "^2.1.8"
+  },
+  "peerDependencies": {
+    "@anthropic-ai/argumentation-framework": "^1.0.0",
+    "@anthropic-ai/coordination-mcp": "^1.0.0",
+    "@anthropic-ai/memory-mcp-server": "^1.0.0",
+    "long-horizon-verification": "^1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@anthropic-ai/argumentation-framework": {
+      "optional": true
+    },
+    "@anthropic-ai/coordination-mcp": {
+      "optional": true
+    },
+    "@anthropic-ai/memory-mcp-server": {
+      "optional": true
+    },
+    "long-horizon-verification": {
+      "optional": true
+    }
+  },
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./orchestrator": {
+      "import": "./dist/orchestrator.js",
+      "types": "./dist/orchestrator.d.ts"
+    },
+    "./agent-wrapper": {
+      "import": "./dist/agent-wrapper.js",
+      "types": "./dist/agent-wrapper.d.ts"
+    },
+    "./types": {
+      "import": "./dist/types.js",
+      "types": "./dist/types.d.ts"
+    },
+    "./config": {
+      "import": "./dist/config.js",
+      "types": "./dist/config.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ]
+}
